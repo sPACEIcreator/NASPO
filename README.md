@@ -55,3 +55,15 @@ Email reports are optional. Configure SMTP environment variables on the backend.
 
 ## Current boundaries
 A full APK is not included because it must be built with Android SDK/Gradle. A hosted model, model weights, SMTP account, and Android emulator are not bundled. Pixel only reports tests it actually executed. For arbitrary native game UI testing, connect a dedicated emulator/device test runner and provide app-specific test hooks.
+
+
+## Subscription tiers and project limits (preview implementation)
+The Android app now includes a Plans screen with these proposed tiers:
+- Free: 3 projects; basic offline mode.
+- Regular ($4.99/month): 3 projects.
+- Essential ($9.99/month): 4 projects.
+- Premium ($19.99/month): 8 projects.
+
+The app currently lets a tester switch tiers locally using **Preview this plan**. This is a UI/behavior preview only: it does not charge money, verify a subscription, or grant secure server-side entitlements. The project counter is a local prototype counter that increments when a task is queued; it is not yet a cloud-synchronized project registry and does not yet support freeing a slot by deleting a project.
+
+**Before public release:** integrate Google Play Billing, validate purchases on the backend, enforce plan entitlements server-side, and implement persistent project create/list/delete operations. Do not treat the local plan selector or counter as payment or access control.
